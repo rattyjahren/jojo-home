@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jahren Official - Neural Interface</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: radial-gradient(ellipse at center, #0a0a0a 0%, #1a0a2e 25%, #16213e 50%, #0f051d 75%, #000000 100%);
+            color: #00ffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        /* Enhanced animated background */
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+        }
+
+        .neural-network canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Holographic grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(45deg, rgba(255,0,255,0.02) 2px, transparent 2px),
+                linear-gradient(-45deg, rgba(255,255,0,0.02) 2px, transparent 2px);
+            background-size: 30px 30px, 30px 30px, 60px 60px, 60px 60px;
+            animation: holographicShift 25s linear infinite, gridPulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes holographicShift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(15px, 15px) rotate(0.5deg); }
+            50% { transform: translate(30px, 0px) rotate(0deg); }
+            75% { transform: translate(15px, -15px) rotate(-0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Enhanced floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: quantumFloat 20s infinite linear;
+            filter: blur(1px);
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, currentColor 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        @keyframes quantumFloat {
+            0% { 
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            5% { 
+                opacity: 1;
+                transform: translateY(95vh) translateX(10px) scale(1);
+            }
+            50% {
+                transform: translateY(50vh) translateX(50px) scale(1.2);
+            }
+            95% { 
+                opacity: 1;
+                transform: translateY(5vh) translateX(90px) scale(0.8);
+            }
+            100% { 
+                transform: translateY(-10vh) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Cyber header */
+        .header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0,255,255,0.1) 0%, rgba(255,0,255,0.1) 100%);
+            border-bottom: 2px solid rgba(0,255,255,0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(0,255,255,0.05) 50%, transparent 70%);
+            animation: scannerBeam 3s ease-in-out infinite;
+        }
+
+        @keyframes scannerBeam {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(0%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .title {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #ff0080, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: hologramShift 4s ease-in-out infinite, textGlitch 8s infinite;
+            text-shadow: 
+                0 0 10px rgba(0,255,255,0.8),
+                0 0 20px rgba(0,255,255,0.6),
+                0 0 40px rgba(0,255,255,0.4);
+            position: relative;
+        }
+
+        .title::before {
+            content: 'JAHREN';
+            position: absolute;
+            top: 0;
+            left: 2px;
+            color: #ff0080;
+            opacity: 0.7;
+            animation: glitchLeft 2s infinite;
+        }
+
+        .title::after {
+            content: 'JAHREN';
+            position: absolute;
+            top: 0;
+            left: -2px;
+            color: #00ffff;
+            opacity: 0.7;
+            animation: glitchRight 2s infinite;
+        }
+
+        @keyframes hologramShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes textGlitch {
+            0%, 90%, 100% { transform: translate(0); }
+            91% { transform: translate(-2px, 1px); }
+            92% { transform: translate(2px, -1px); }
+            93% { transform: translate(-1px, 2px); }
+            94% { transform: translate(1px, -2px); }
+            95% { transform: translate(0); }
+        }
+
+        @keyframes glitchLeft {
+            0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+            91% { transform: translateX(-2px); opacity: 0.7; }
+            93% { opacity: 0; }
+        }
+
+        @keyframes glitchRight {
+            0%, 90%, 100% { transform: translateX(0); opacity: 0; }
+            92% { transform: translateX(2px); opacity: 0.7; }
+            94% { opacity: 0; }
+        }
+
+        .subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            color: #888;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: dataStream 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes dataStream {
+            0% { 
+                text-shadow: 0 0 5px rgba(0,255,255,0.3);
+                transform: translateY(0px);
+            }
+            100% { 
+                text-shadow: 0 0 25px rgba(0,255,255,0.8);
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Enhanced social cards container */
+        .social-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            padding: 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Revolutionary social cards */
+        .social-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            padding: 50px 40px;
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #00ffff, #ff00ff, #ffff00, #ff0080, 
+                #00ffff, #ff00ff, #ffff00, #ff0080);
+            background-size: 800% 800%;
+            border-radius: 25px;
+            z-index: -2;
+            animation: borderFlow 6s ease infinite;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .social-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 23px;
+            z-index: -1;
+        }
+
+        .social-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .social-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.02);
+            box-shadow: 
+                0 30px 60px rgba(0,255,255,0.4),
+                inset 0 0 30px rgba(0,255,255,0.1);
+        }
+
+        /* Enhanced social icons */
+        .social-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            display: block;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: currentColor;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(20px);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.3; }
+        }
+
+        .instagram-card .social-icon {
+            color: #E4405F;
+            text-shadow: 0 0 30px rgba(228, 64, 95, 0.8);
+        }
+
+        .tiktok-card .social-icon {
+            color: #ff0050;
+            text-shadow: 0 0 30px rgba(255, 0, 80, 0.8);
+        }
+
+        .youtube-card .social-icon {
+            color: #FF0000;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+        }
+
+        .social-card:hover .social-icon {
+            transform: rotate(360deg) scale(1.3);
+            filter: drop-shadow(0 0 30px currentColor);
+        }
+
+        .social-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: titleFlicker 4s ease-in-out infinite;
+        }
+
+        @keyframes titleFlicker {
+            0%, 95%, 100% { opacity: 1; }
+            96% { opacity: 0.8; }
+            97% { opacity: 1; }
+            98% { opacity: 0.9; }
+            99% { opacity: 1; }
+        }
+
+        .social-description {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Futuristic buttons */
+        .social-button {
+            display: inline-block;
+            padding: 18px 35px;
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .social-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 255, 255, 0.4), 
+                transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .social-button:hover::before {
+            left: 100%;
+        }
+
+        .social-button:hover {
+            background: rgba(0, 255, 255, 0.15);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.6),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* Platform-specific button colors */
+        .instagram-card .social-button {
+            border-color: #E4405F;
+            color: #E4405F;
+        }
+
+        .instagram-card .social-button:hover {
+            background: rgba(228, 64, 95, 0.15);
+            box-shadow: 
+                0 0 30px rgba(228, 64, 95, 0.6),
+                inset 0 0 20px rgba(228, 64, 95, 0.1);
+        }
+
+        .tiktok-card .social-button {
+            border-color: #ff0050;
+            color: #ff0050;
+        }
+
+        .tiktok-card .social-button:hover {
+            background: rgba(255, 0, 80, 0.15);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 80, 0.6),
+                inset 0 0 20px rgba(255, 0, 80, 0.1);
+        }
+
+        .youtube-card .social-button {
+            border-color: #FF0000;
+            color: #FF0000;
+        }
+
+        .youtube-card .social-button:hover {
+            background: rgba(255, 0, 0, 0.15);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 0, 0.6),
+                inset 0 0 20px rgba(255, 0, 0, 0.1);
+        }
+
+        /* YouTube specific styles */
+        .youtube-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .youtube-embed-container {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .youtube-embed-container.show {
+            display: block !important;
+            animation: holographicReveal 0.8s ease-out;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: linear-gradient(135deg, #000 0%, #111 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 0, 0.4),
+                inset 0 0 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            border: none;
+        }
+
+        @keyframes holographicReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) rotateX(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        /* Enhanced audio controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+
+        .audio-toggle {
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #00ffff;
+            color: #00ffff;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            font-size: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-toggle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0,255,255,0.1) 50%, transparent 70%);
+            animation: buttonScan 2s linear infinite;
+        }
+
+        @keyframes buttonScan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .audio-toggle:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 
+                0 0 40px rgba(0, 255, 255, 0.6),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* Enhanced footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            border-top: 2px solid rgba(0, 255, 255, 0.3);
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,255,255,0.05) 0%, rgba(255,0,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+            
+            .social-container {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                gap: 30px;
+            }
+            
+            .social-card {
+                padding: 40px 30px;
+            }
+
+            .audio-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Holographic scan lines */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                transparent 98%,
+                rgba(0, 255, 255, 0.02) 100%
+            );
+            background-size: 100% 3px;
+            animation: scanlines 0.08s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(3px); }
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+    <div class="neural-network">
+        <canvas id="neuralCanvas"></canvas>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+    <div class="scanlines"></div>
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <header class="header">
+        <h1 class="title">Jahren</h1>
+        <p class="subtitle">Neural Interface - Social Matrix</p>
+    </header>
+
+    <main class="social-container">
+        <div class="social-card instagram-card">
+            <i class="fab fa-instagram social-icon"></i>
+            <h2 class="social-title">Instagram</h2>
+            <p class="social-description">Enter the visual dimension. Experience the cybernetic evolution of Jahren through immersive content and digital artistry.</p>
+            <a href="https://www.instagram.com/jahren_official?igsh=MW9zZHd0ZnBlaGhjbw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-button">
+                Connect
+            </a>
+        </div>
+
+        <div class="social-card tiktok-card">
+            <i class="fab fa-tiktok social-icon"></i>
+            <h2 class="social-title">TikTok</h2>
+            <p class="social-description">Dive into the quantum stream. Short-form content that transcends reality and challenges the boundaries of creativity.</p>
+            <a href="https://www.tiktok.com/@jahren48?_t=ZP-8zXBAdF790Z&_r=1" target="_blank" rel="noopener noreferrer" class="social-button">
+                Enter Matrix
+            </a>
+        </div>
+
+        <div class="social-card youtube-card">
+            <i class="fab fa-youtube social-icon"></i>
+            <h2 class="social-title">YouTube</h2>
+            <p class="social-description">Access the mainframe. Deep-dive content, tutorials, and exclusive behind-the-scenes of the digital revolution.</p>
+            <div class="youtube-buttons">
+                <a href="https://youtube.com/@jahren1636?si=eiLcWsjF-Z6LY8Zv" target="_blank" rel="noopener noreferrer" class="social-button">
+                    Subscribe
+                </a>
+                <button class="social-button youtube-embed-btn" onclick="toggleYouTubeEmbed(this)">
+                    Stream Here
+                </button>
+            </div>
+            <div class="youtube-embed-container" style="display: none;">
+                <div class="video-wrapper">
+                    <iframe id="youtube-iframe" width="100%" height="200" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Jahren Neural Interface. All systems operational.</p>
+        <p>Connected to the quantum social matrix</p>
+    </footer>
+
+    <div class="audio-controls">
+        <button class="audio-toggle" id="audioToggle" title="Toggle Sound">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <script>
+        // Enhanced particle system
+        function createAdvancedParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 80;
+            const colors = ['#00ffff', '#ff00ff', '#ffff00', '#ff0080', '#80ff00'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.width = (Math.random() * 4 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Neural network background
+        function initNeuralNetwork() {
+            const canvas = document.getElementById('neuralCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const nodes = [];
+            const nodeCount = 50;
+            
+            // Create nodes
+            for (let i = 0; i < nodeCount; i++) {
+                nodes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 3 + 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Update and draw nodes
+                nodes.forEach((node, i) => {
+                    node.x += node.vx;
+                    node.y += node.vy;
+                    
+                    if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
+                    if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
+                    
+                    // Draw node
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, node.size, 0, Math.PI * 2);
+                    ctx.fillStyle = '#00ffff';
+                    ctx.globalAlpha = 0.6;
+                    ctx.fill();
+                    
+                    // Draw connections
+                    nodes.forEach((otherNode, j) => {
+                        if (i !== j) {
+                            const distance = Math.sqrt(
+                                Math.pow(node.x - otherNode.x, 2) + 
+                                Math.pow(node.y - otherNode.y, 2)
+                            );
+                            
+                            if (distance < 100) {
+                                ctx.beginPath();
+                                ctx.moveTo(node.x, node.y);
+                                ctx.lineTo(otherNode.x, otherNode.y);
+                                ctx.strokeStyle = '#00ffff';
+                                ctx.globalAlpha = (100 - distance) / 100 * 0.3;
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                            }
+                        }
+                    });
+                });
+                
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+
+        // Enhanced Web Audio API for cyberpunk ambient sound
+        let audioContext;
+        let masterGain;
+        let oscillators = [];
+        let noiseBuffer;
+        let isPlaying = false;
+        const audioToggle = document.getElementById('audioToggle');
+
+        function initAdvancedAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioContext.createGain();
+                masterGain.connect(audioContext.destination);
+                masterGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                
+                // Create noise buffer for atmosphere
+                createNoiseBuffer();
+            }
+        }
+
+        function createNoiseBuffer() {
+            const bufferSize = audioContext.sampleRate * 2;
+            noiseBuffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+        }
+
+        function createCyberpunkAmbient() {
+            initAdvancedAudioContext();
+            
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            // Bass drone layer
+            const bassOsc = audioContext.createOscillator();
+            const bassGain = audioContext.createGain();
+            const bassFilter = audioContext.createBiquadFilter();
+            
+            bassOsc.type = 'sawtooth';
+            bassOsc.frequency.setValueAtTime(40, audioContext.currentTime);
+            bassFilter.type = 'lowpass';
+            bassFilter.frequency.setValueAtTime(200, audioContext.currentTime);
+            bassGain.gain.setValueAtTime(0, audioContext.currentTime);
+            bassGain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 3);
+            
+            bassOsc.connect(bassFilter);
+            bassFilter.connect(bassGain);
+            bassGain.connect(masterGain);
+            bassOsc.start();
+
+            // Atmospheric pads
+            const frequencies = [110, 165, 220, 330, 440];
+            const padOscillators = frequencies.map((freq, index) => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                const lfo = audioContext.createOscillator();
+                const lfoGain = audioContext.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+                
+                // LFO for subtle modulation
+                lfo.type = 'sine';
+                lfo.frequency.setValueAtTime(0.1 + index * 0.05, audioContext.currentTime);
+                lfoGain.gain.setValueAtTime(3, audioContext.currentTime);
+                
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                lfo.start();
+                
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(600 + index * 200, audioContext.currentTime);
+                filter.Q.setValueAtTime(2, audioContext.currentTime);
+                
+                gain.gain.setValueAtTime(0, audioContext.currentTime);
+                gain.gain.linearRampToValueAtTime(0.08, audioContext.currentTime + 4 + index);
+                
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                osc.start();
+                
+                return { osc, gain, lfo };
+            });
+
+            // Atmospheric noise
+            const noiseSource = audioContext.createBufferSource();
+            const noiseGain = audioContext.createGain();
+            const noiseFilter = audioContext.createBiquadFilter();
+            
+            noiseSource.buffer = noiseBuffer;
+            noiseSource.loop = true;
+            noiseFilter.type = 'highpass';
+            noiseFilter.frequency.setValueAtTime(2000, audioContext.currentTime);
+            noiseGain.gain.setValueAtTime(0, audioContext.currentTime);
+            noiseGain.gain.linearRampToValueAtTime(0.03, audioContext.currentTime + 5);
+            
+            noiseSource.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(masterGain);
+            noiseSource.start();
+
+            // Subtle arpeggiated synth
+            const arpFreqs = [440, 554, 659, 880];
+            let arpIndex = 0;
+            
+            function playArpNote() {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(arpFreqs[arpIndex], audioContext.currentTime);
+                
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1000, audioContext.currentTime);
+                filter.Q.setValueAtTime(5, audioContext.currentTime);
+                
+                gain.gain.setValueAtTime(0, audioContext.currentTime);
+                gain.gain.linearRampToValueAtTime(0.02, audioContext.currentTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+                
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                
+                osc.start();
+                osc.stop(audioContext.currentTime + 2);
+                
+                arpIndex = (arpIndex + 1) % arpFreqs.length;
+                
+                if (isPlaying) {
+                    setTimeout(playArpNote, 8000 + Math.random() * 4000);
+                }
+            }
+            
+            setTimeout(playArpNote, 10000);
+
+            oscillators = [bassOsc, ...padOscillators.map(p => p.osc), noiseSource];
+        }
+
+        function stopCyberpunkAmbient() {
+            if (oscillators.length > 0) {
+                masterGain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 2);
+                setTimeout(() => {
+                    oscillators.forEach(osc => {
+                        try {
+                            osc.stop();
+                        } catch (e) {
+                            // Oscillator might already be stopped
+                        }
+                    });
+                    oscillators = [];
+                    masterGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                }, 2000);
+            }
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                stopCyberpunkAmbient();
+                audioToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                audioToggle.style.borderColor = '#666';
+                audioToggle.style.color = '#666';
+                isPlaying = false;
+            } else {
+                createCyberpunkAmbient();
+                audioToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                audioToggle.style.borderColor = '#00ffff';
+                audioToggle.style.color = '#00ffff';
+                isPlaying = true;
+            }
+        }
+
+        audioToggle.addEventListener('click', toggleAudio);
+
+        // Initialize all systems
+        createAdvancedParticles();
+        initNeuralNetwork();
+
+        // Auto-start audio after user interaction
+        document.addEventListener('click', function startAudio() {
+            if (!isPlaying) {
+                toggleAudio();
+            }
+            document.removeEventListener('click', startAudio);
+        }, { once: true });
+
+        // Enhanced glitch effects
+        document.querySelectorAll('.social-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.filter = 'hue-rotate(180deg) brightness(1.2) contrast(1.1)';
+                setTimeout(() => {
+                    this.style.filter = '';
+                }, 300);
+            });
+        });
+
+        // YouTube embed functionality
+        let youtubeApiReady = false;
+
+        function loadYouTubeAPI() {
+            if (!window.YT) {
+                const tag = document.createElement('script');
+                tag.src = 'https://www.youtube.com/iframe_api';
+                const firstScriptTag = document.getElementsByTagName('script')[0];
+                firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+            }
+        }
+
+        window.onYouTubeIframeAPIReady = function() {
+            youtubeApiReady = true;
+        };
+
+        function toggleYouTubeEmbed(button) {
+            const container = button.closest('.social-card').querySelector('.youtube-embed-container');
+            const iframe = container.querySelector('iframe');
+            
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                container.classList.add('show');
+                button.innerHTML = 'Hide Player';
+                iframe.src = 'https://www.youtube.com/embed?listType=user_uploads&list=jahren1636&autoplay=0';
+                loadYouTubeAPI();
+            } else {
+                container.style.display = 'none';
+                container.classList.remove('show');
+                button.innerHTML = 'Watch Here';
+                iframe.src = '';
+            }
+        }
+
+        loadYouTubeAPI();
